@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sql_basic",
+  "source_file": "sql_basic.sas",
+  "source_blob_sha": "1e158bd44e36b6e7e8f72066c622daf8102d71a7",
+  "source_commit": "786af931f6d75aadb21571dbf10804b9e3edf11b",
+  "notes": "PROC SQL examples on sashelp.class (CASE, GROUP BY/HAVING, CALCULATED); script unmodified."
+}
