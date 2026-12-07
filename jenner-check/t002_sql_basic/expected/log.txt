@@ -1,0 +1,107 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          *****SQL in SAS;
+4          PROC SQL;
+5          	CREATE TABLE TEST AS
+6          	SELECT NAME, AGE, COMPRESS(NAME,'��') AS COMPRESS,
+7          	TRANSLATE(NAME,'AA','��') AS TRANS
+8          	,TRANWRD(NAME,'��','AAAA') AS TRANSWRD, SUBSTR(NAME,1,2) AS SUBSTR, CATX('-',NAME,SEX) AS CATX
+9          	,FIND(NAME,'��') AS FIND, PUT(AGE,5.) AS PUT, COMPRESS(PUT(AGE,5.)) AS COM_PUT
+10         	FROM SASHELP.CLASS;
+11         QUIT; *COMPRESS �������� '��' ����,CATX�� ����,  PUT���ɾ�� ���� Į���� ���� Į������ ����;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TEST created, with 19 rows and 10 columns.
+NOTE: PROC SQL statement used.
+12         *****���ǿ� �´� where �Լ� SQL;
+13         PROC SQL;
+14         	CREATE TABLE TEST AS
+15         	SELECT NAME, AGE, HEIGHT
+16         	FROM SASHELP.CLASS
+17         	WHERE AGE=12 AND 59<=HEIGHT<=61;
+18         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TEST created, with 1 rows and 3 columns.
+NOTE: PROC SQL statement used.
+19         ***���� SQL ORDER BY DESC;
+20         PROC SQL;
+21         	CREATE TABLE TEST AS
+22         	SELECT *
+23         	FROM SASHELP.CLASS
+24         	ORDER BY AGE DESC , HEIGHT DESC;  *�ƹ� �ɼ� ������ ascending order;
+25         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TEST created, with 19 rows and 5 columns.
+NOTE: PROC SQL statement used.
+26         *CASE WHEN  ���� SQL ;
+27         PROC SQL;
+28         	CREATE TABLE TEST AS
+29         	SELECT *,
+30         	CASE WHEN AGE=12 THEN '���λ�'
+31         	WHEN AGE=13 THEN '������'
+32         	WHEN AGE=14 THEN '����'
+33         	ELSE '������' END AS NEW_AGE
+34         	FROM SASHELP.CLASS;
+35         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TEST created, with 19 rows and 6 columns.
+NOTE: PROC SQL statement used.
+36         *group by �Լ�;
+37         PROC SQL;
+38             CREATE TABLE TEST AS
+39             SELECT *, SUM(AGE) AS SUM_AGE
+40             FROM SASHELP.CLASS
+41             GROUP BY SEX;
+42         QUIT;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEST created, with 19 rows and 6 columns.
+NOTE: PROC SQL statement used.
+43         *HAVING���ɾ�� GROUP BY���ɾ�� �Բ� ���̰�
+44         GROUP BY���ɾ��� �������
+45         ������� ������ �����ϴ� �ุ �����ϴ� ���ɾ�;
+46         PROC SQL;
+47         	CREATE TABLE TEST AS
+48         	SELECT *, SUM(AGE) AS SUM_AGE
+49         	FROM SASHELP.CLASS
+50         	GROUP BY SEX
+51         	HAVING SUM_AGE>120;  /*Į��SUM_AGE�� ���� 120 �̻��� �ุ ����*/
+52         QUIT;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEST created, with 10 rows and 6 columns.
+NOTE: PROC SQL statement used.
+53         *SQL ���ɾ� ����;
+54         PROC SQL;
+55         	CREATE TABLE TEST AS
+56         	SELECT *, SUM(AGE) AS SUM_AGE
+57         	FROM SASHELP.CLASS
+58         	WHERE HEIGHT < 65   /*Į��HEIGHT�� 65 ������ �� ���*/
+59         	GROUP BY SEX    /*Į��SEX�� ���� ����*/
+60         	HAVING SUM_AGE > 90 /*Į��SUM_AGE�� ���� 90 �̻��� �ุ ����*/
+61         	ORDER BY NAME;  /*Į��NAME�� ������� ����*/
+62         QUIT;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.TEST created, with 9 rows and 6 columns.
+NOTE: PROC SQL statement used.
+63         *CALCULATED Ȱ��: ������ column �ٷ� ���� ���� �ɼ�;
+64         PROC SQL;
+65         	CREATE TABLE TEST_1 AS
+66         	SELECT *, AGE+1 AS AGE_new,
+67         	CASE WHEN CALCULATED AGE_new=13 THEN 'A'
+68         	WHEN CALCULATED AGE_new=14 THEN 'B'
+69         	ELSE 'C' END AS CHECK_1
+70         	FROM SASHELP.CLASS;
+71         QUIT;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TEST_1 created, with 19 rows and 7 columns.
+NOTE: PROC SQL statement used.

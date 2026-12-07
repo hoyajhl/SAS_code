@@ -1,0 +1,41 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* macro conditional processing */
+4          %macro dv(name=,path=);
+5          libname &name &path; run;
+6          %mend;
+7
+8          %dv(name=jh,path='.')
+NOTE: Library JH assigned path=..
+9
+10         %macro sm(c=,r=,op=,byvar=,tvar=,avar1=,avar2=);
+11         %if &c=s %then %do;
+12         proc sort data=&r out=&op;
+13         by &byvar;run;
+14         %end;
+15
+16         %else %if $c=f %then %do;
+17         proc freq data=&op;
+18         table &tvar;
+19         by &byvar;run;
+20         %end;
+21
+22         %else %if &c=m %then %do;
+23         proc means data=&op;
+24         by &byvar;
+25         var &avar1 &avar2;
+26         run;
+27         %end;
+28         %mend;
+29
+30         %sm(c=s,r=sashelp.class,op=class,byvar=sex)
+NOTE: PROC SORT data=SASHELP.CLASS
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASS has 19 observations and 5 variables.
+NOTE: PROC SORT statement used.
+31
+32         %sm(c=m,r=sashelp.class,op=class,byvar=sex,tvar=age,avar1=height,avar2=weight)
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

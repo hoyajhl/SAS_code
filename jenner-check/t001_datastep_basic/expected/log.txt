@@ -1,0 +1,146 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          PROC CONTENTS DATA = SASHELP.HEART POSITION VARNUM SHORT;
+4          RUN ; /*Contents �ɼ� �߰�*/
+NOTE: PROC CONTENTS data=SASHELP.HEART
+
+5          PROC MEANS DATA= SASHELP.HEART; CLASS Sex;
+6          VAR Diastolic;/* OUTPUT OUT=MEANS_OF_DIASTOLIC;*/
+7          RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+8          /* 2�� �̻��� ������ ������ �� ��� ������ ���̺� ��� */
+9          PROC FREQ DATA=SASHELP.HEART;
+10         TABLES Status*Smoking_Status;
+11         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+12         PROC FREQ DATA=SASHELP.HEART;
+13         TABLES Status / NOCOL NOROW NOCUM NOPERCENT MISSING;
+14         RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+15         DATA heart; set  SASHELP.HEART;run;
+NOTE: DATA WORK.HEART
+
+
+NOTE: There were 50 observations read from the data set SASHELP.HEART.
+NOTE: The data set WORK.HEART has 50 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         PROC SORT DATA = heart;
+17         BY DESCENDING Status;
+18         RUN; /* Status �÷��� �������� �������� ���� */
+NOTE: PROC SORT data=WORK.HEART
+
+NOTE: There were 50 observations read from the data set WORK.HEART.
+NOTE: The data set WORK.HEART has 50 observations and 17 variables.
+NOTE: PROC SORT statement used.
+19         PROC SORT DATA =  heart;
+20         BY Status;
+21         RUN;/* Status �÷��� �������� �������� ����(�⺻=��������) */
+NOTE: PROC SORT data=WORK.HEART
+
+NOTE: There were 50 observations read from the data set WORK.HEART.
+NOTE: The data set WORK.HEART has 50 observations and 17 variables.
+NOTE: PROC SORT statement used.
+22         PROC SORT DATA =  heart;
+23         BY _ALL_;
+24         RUN; /* ��� �÷��� �������� �������� ����(�⺻=��������) */
+NOTE: PROC SORT data=WORK.HEART
+
+NOTE: There were 50 observations read from the data set WORK.HEART.
+NOTE: The data set WORK.HEART has 50 observations and 17 variables.
+NOTE: PROC SORT statement used.
+25         /* Ư�� ���� �������� �ߺ����� */
+26         PROC SORT DATA = Heart  OUT=Heart_1
+27         /* �ߺ� ���ŵ� �����͸� ���� ���̺��� ���� */
+28         DUPOUT =HEART_2 /* �ߺ��� �ִ� �����͸� ���� ���̺��� ���� */
+29         NODUPKEY; /* BY ������ ������ �� �������� �ߺ����� */
+30         BY Height Weight ; /* �ش� �� �������� ���� �� �ߺ����� ���� */
+31         RUN;
+NOTE: PROC SORT data=WORK.HEART
+
+NOTE: There were 50 observations read from the data set WORK.HEART.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.HEART_1 has 49 observations and 17 variables.
+NOTE: PROC SORT statement used.
+32         /* ��� ���� �������� �ߺ����� */
+33         PROC SORT DATA = HEART OUT = HEART_1
+34         /* �ߺ� ���ŵ� �����͸�  ���̺��� out */ DUPOUT =HEART_2
+35         /* �ߺ��� �ִ� �����͸� ������ out */ NODUPKEY;
+36         /* BY ������ ������ �� �������� �ߺ����� */ BY _ALL_ ;
+37         /* �ش� �� �������� ���� �� �ߺ����� ���� */ RUN;
+NOTE: PROC SORT data=WORK.HEART
+
+NOTE: There were 50 observations read from the data set WORK.HEART.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.HEART_1 has 50 observations and 17 variables.
+NOTE: PROC SORT statement used.
+38         data dupyes;
+39         input a b c;
+40         datalines;
+50         ;
+51         run;
+NOTE: DATA WORK.DUPYES
+
+NOTE: Processing inline DATALINES (9 lines)
+
+NOTE: The data set WORK.DUPYES has 9 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52         proc sort data=dupyes out=dupno dupout=dupdup nodupkey;
+53         by a b c;   *��� a.b.c ������: ���� ��ġ�ؾ��ϸ� ���� ��� ��;
+54         run;
+NOTE: PROC SORT data=WORK.DUPYES
+
+NOTE: There were 9 observations read from the data set WORK.DUPYES.
+NOTE: 3 duplicate observations were output to DUPOUT dataset.
+NOTE: 3 observations with duplicate key values were deleted.
+NOTE: The data set WORK.DUPNO has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+55         /*SUBSTR - ���ڿ�/������ ���� ���� �Լ�*/
+56         DATA TEMP; BASE_DATE = '20191231';
+57         BASE_MONTH = substr(BASE_DATE,1,6); /* BASE_DATE�� 1��°���� �� 6�ڸ� ���ڿ� ���� */
+58         RUN; /* BASE_MONTH = '201912' */
+NOTE: DATA WORK.TEMP
+
+
+NOTE: The data set WORK.TEMP has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59         /*CATS , COMPRESS - ���ڿ�/������ ���� ���� �Լ�*/
+60         DATA TEMP; BASE_MONTH = '201912'; /* CATS - ���� ���� �� ���� */
+61         BASE_DATE1 = CATS(BASE_MONTH,'01');
+62         BASE_DATE2 = CATS(BASE_MONTH,' 01 ');
+63         /* COMPRESS - ���� �������� �ʰ� ���� */ BASE_DATE3 = COMPRESS(BASE_MONTH,'01');
+64         BASE_DATE4 = COMPRESS(BASE_MONTH,' 01 ');
+65         /* || - ���� �������� �ʰ� ���� */ BASE_DATE5 = BASE_MONTH||'01';
+66         BASE_DATE6 = BASE_MONTH||' 01 ';
+67         RUN;
+NOTE: DATA WORK.TEMP
+
+
+NOTE: The data set WORK.TEMP has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68         DATA TMP;
+69         start= INPUT('20181130',yymmdd8.) ;  *input: ���ڸ� ���� ������ �ٲ� ��;
+70         end= INPUT('20191231',yymmdd8.) ;
+71         interval_day=intck('day',start,end);  /* intck: ���� ����,  �� ���� �Ⱓ */
+72         interval_month=intck('month',start,end);   /* �� ���� �Ⱓ */
+73         interval_year=intck('year',start,end); /* �� ���� �Ⱓ */
+74         run;
+NOTE: DATA WORK.TMP
+
+
+NOTE: The data set WORK.TMP has 1 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

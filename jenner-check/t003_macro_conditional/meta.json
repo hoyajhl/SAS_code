@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_conditional",
+  "source_file": "conditional_macro.sas",
+  "source_blob_sha": "811f0a99fcc0d5e0bd5cacf52bf40c3356b47254",
+  "source_commit": "786af931f6d75aadb21571dbf10804b9e3edf11b",
+  "notes": "%sm conditional macro on sashelp.class; first non-SAS comment line turned into a comment, libname path set to \".\", and a %sm(c=s,...) call added so the c=m branch has its input."
+}

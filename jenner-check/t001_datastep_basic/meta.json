@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_datastep_basic",
+  "source_file": "datastep_basic.sas",
+  "source_blob_sha": "3687b738e14131b564586569b1847f9707acfd88",
+  "source_commit": "786af931f6d75aadb21571dbf10804b9e3edf11b",
+  "notes": "PROC CONTENTS/MEANS/FREQ/SORT (incl. NODUPKEY/DUPOUT) and string/date functions on sashelp.heart; script unmodified."
+}
